@@ -49,3 +49,10 @@ Options:
 - `--json` — Emit machine-readable findings and `skipped_files` diagnostics
 - `--max-findings N` — Cap printed findings (default: `100`)
 - `--fail-on Critical|Major|Polish` — Exit with status `2` when findings meet or exceed severity
+
+## Security & Safety (`scripts/hig_audit.py`)
+
+- **Read-only:** Only reads target files and never creates, modifies, or deletes files on disk.
+- **Offline & zero dependencies:** Uses only Python's standard library with no third-party packages and no network calls.
+- **No code execution:** Performs static text, XML, and plist parsing only—never runs shell commands or executes scanned code.
+- **Bounded scanning:** Skips dependency/build folders (`node_modules`, `Pods`, `DerivedData`, `.git`, etc.) and minified bundles, skips files over `1 MiB`, and caps output at `100` findings by default (`--max-findings`).
